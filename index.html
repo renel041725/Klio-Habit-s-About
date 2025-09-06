@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Klio Habit's</title>
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6e45e2, #88d3ce);
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  h1, h2 {
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 3rem;
+    animation: fadeInUp 1.5s ease forwards;
+    opacity: 0;
+  }
+
+  h2 {
+    font-size: 2rem;
+    margin-top: 50px;
+  }
+
+  p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CTA button */
+  .cta {
+    display: inline-block;
+    margin-top: 60px;
+    padding: 20px 50px;
+    background: #1e90ff;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(30,144,255,0.7);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+  }
+
+  .cta:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(30,144,255,1);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 20px rgba(30,144,255,0.7); }
+    50% { box-shadow: 0 0 40px rgba(30,144,255,1); }
+    100% { box-shadow: 0 0 20px rgba(30,144,255,0.7); }
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 50px;
+  }
+
+</style>
+</head>
+<body>
+    <Br/><br/>
+    <center>
+    <img height="300" src="logo.png">
+    </center>
+<canvas id="bgCanvas"></canvas>
+
+<div class="container">
+  <!-- Hero Section -->
+  <h1>Welcome to Klio Habit's About</h1>
+  <p>Klio Habit's Is A Habit Tracking Website That You Can Create Lists, Habits, And More! Made By Renel Nael. (Klio Habit's Does not have some app. only website)</p>
+
+  <!-- What is Habit Tracking -->
+  <section>
+    <h2>What is Habit Tracking?</h2>
+    <p>Habit tracking is the process of monitoring your daily routines and behaviors. By keeping a log, you can identify patterns, reinforce positive habits, and eliminate bad ones. Tracking habits increases awareness and improves motivation.</p>
+    <p>Examples of habits you can track: exercise, reading, meditation, water intake, sleep routines, learning new skills, or productivity goals.</p>
+  </section>
+
+  <!-- Why Habits Matter -->
+  <section>
+    <h2>Why Habits Matter</h2>
+    <p>Habits shape who we are. Small actions done consistently compound over time to produce meaningful results. Tracking habits ensures you stay on track and don’t let days slip by unnoticed.</p>
+    <p>Consistency is key — Klio Habit's helps you visualize your progress and maintain motivation even when life gets busy.</p>
+  </section>
+
+
+
+  <!-- Benefits Section -->
+  <section>
+    <h2>Benefits of Using Klio Habit's</h2>
+    <p>• Build consistency and discipline</p>
+    <p>• Increase productivity and focus</p>
+    <p>• Track progress visually and get motivated</p>
+    <p>• Form lifelong habits effortlessly</p>
+  </section>
+
+  <!-- CTA Button -->
+  <a href="https://renel041725.github.io/Klio-Habit-s/" target="_blank" class="cta">Start Using Klio Habit's</a>
+</div>
+
+<script>
+  // Particle Background
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  let particlesArray;
+
+  function initCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    particlesArray = [];
+    for (let i = 0; i < 200; i++) { // more particles
+      particlesArray.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 3 + 1,
+        speedX: (Math.random() - 0.5),
+        speedY: (Math.random() - 0.5)
+      });
+    }
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particlesArray.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.fill();
+      p.x += p.speedX;
+      p.y += p.speedY;
+
+      if (p.x < 0 || p.x > canvas.width) p.speedX = -p.speedX;
+      if (p.y < 0 || p.y > canvas.height) p.speedY = -p.speedY;
+    });
+    requestAnimationFrame(animateParticles);
+  }
+
+  window.addEventListener('resize', initCanvas);
+  initCanvas();
+  animateParticles();
+</script>
+</body>
+</html>
